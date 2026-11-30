@@ -1,0 +1,6 @@
+
+1	DNI	74125896	Piero Alexander	Trujillo Gonzales	987654321	piero.trujillo@example.com	Lima
+2	DNI	72841563	Carlos Alberto	Perez Rojas	987654322	carlos.perez@example.com	Lima
+3	DNI	70369852	Ana Lucia	Ramirez Soto	987654323	ana.ramirez@example.com	Callao
+4	RUC	20607894561	Transportes del Pacifico	SAC	987654324	contacto@transportespacifico.example	Lima
+5	DNI	76543218	Luis Fernando	Gomez Diaz	987654325	luis.gomez@example.com	Arequipa

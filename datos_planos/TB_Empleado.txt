@@ -1,0 +1,3 @@
+1	1	74125891	Marco Antonio	Salazar Ruiz	987654331	Activo
+2	2	74125892	Lucia Fernanda	Torres Vega	987654332	Activo
+3	3	74125893	Diego Martin	Rojas Leon	987654333	Activo

@@ -1,0 +1,5 @@
+1	1	1	2026-10-12 09:00:00	Mantenimiento preventivo	Pendiente
+2	2	2	2026-10-13 10:30:00	Cambio de aceite	Confirmada
+3	3	3	2026-10-14 14:00:00	Revision de frenos	Pendiente
+4	1	2	2026-10-15 11:00:00	Revision general	Confirmada
+5	2	1	2026-10-16 16:00:00	Alineacion y balanceo	Cancelada
