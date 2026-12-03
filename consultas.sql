@@ -410,3 +410,77 @@ WHERE r.id_repuesto IN
 )
 ORDER BY ingresos_generados DESC;
 GO
+
+
+/*Consultas relacionales */
+/* CONSULTA 1 :Consulta Financiera: Pagos registrados por método de pago (FINANCIERA)
+Agrupa TB_Pago por metodo_pago para ver cuántos pagos se hicieron,
+cuánto se cobró en total, el promedio, el pago mínimo y el pago máximo.
+No filtra por estado de orden, así que si hay pagos cargados en TB_Pago.txt,
+siempre te mostrará resultados */
+
+
+
+SELECT
+    p.metodo_pago,
+    COUNT(*) AS cantidad_pagos,
+    SUM(p.monto_pagado) AS total_cobrado,
+    AVG(p.monto_pagado) AS promedio_pago,
+    MIN(p.monto_pagado) AS pago_minimo,
+    MAX(p.monto_pagado) AS pago_maximo
+FROM TB_Pago AS p
+INNER JOIN TB_Orden_Trabajo AS o
+    ON p.id_orden = o.id_orden
+GROUP BY p.metodo_pago
+HAVING COUNT(*) >= 1
+ORDER BY total_cobrado DESC;
+GO
+/* CONSULTA 2: Consulta Financiera: Facturación e IGV por tipo de comprobante (FINANCIERA)
+   Une TB_Comprobante_Pago con TB_Orden_Trabajo y agrupa por tipo_comprobante
+   (por ejemplo boleta o factura) para mostrar el total emitido, el IGV acumulado,
+   el monto promedio y los topes mínimo y máximo */
+
+
+SELECT
+    cp.tipo_comprobante,
+    COUNT(cp.id_comprobante) AS cantidad_comprobantes,
+    SUM(cp.igv) AS total_igv,
+    SUM(cp.total) AS monto_total_facturado,
+    AVG(cp.total) AS promedio_comprobante,
+    MIN(cp.total) AS monto_minimo,
+    MAX(cp.total) AS monto_maximo
+FROM TB_Comprobante_Pago AS cp
+INNER JOIN TB_Orden_Trabajo AS o
+    ON cp.id_orden = o.id_orden
+GROUP BY cp.tipo_comprobante
+HAVING SUM(cp.total) > 0
+ORDER BY monto_total_facturado DESC;
+GO
+
+/* CONSULTA 3: Consulta Operativa: Órdenes de trabajo por marca de vehículo (OPERATIVA)
+Une TB_Orden_Trabajo, TB_Vehiculo, TB_Modelo_Vehiculo y TB_Marca_Vehiculo
+para mostrar cuántas órdenes se han registrado por nombre_marca, el monto
+acumulado y promedio de las órdenes, y el kilometraje promedio de ingreso.
+Al agrupar por marca sin restringir a un solo estado, es mucho más probable 
+que te devuelva varias filas con tus datos actuales. */
+
+
+SELECT
+    ma.nombre_marca AS marca_vehiculo,
+    COUNT(ot.id_orden) AS total_ordenes,
+    SUM(ISNULL(ot.monto_total, 0)) AS monto_total_ordenes,
+    AVG(ISNULL(ot.monto_total, 0)) AS monto_promedio_orden,
+    AVG(CAST(ISNULL(ot.kilometraje_ingreso, 0) AS BIGINT)) AS km_promedio_ingreso,
+    MIN(ot.fecha_ingreso) AS primera_orden,
+    MAX(ot.fecha_ingreso) AS ultima_orden
+FROM TB_Orden_Trabajo AS ot
+INNER JOIN TB_Vehiculo AS v
+    ON ot.id_vehiculo = v.id_vehiculo
+INNER JOIN TB_Modelo_Vehiculo AS mo
+    ON v.id_modelo = mo.id_modelo
+INNER JOIN TB_Marca_Vehiculo AS ma
+    ON mo.id_marca = ma.id_marca
+GROUP BY ma.nombre_marca
+HAVING COUNT(ot.id_orden) >= 1
+ORDER BY total_ordenes DESC, monto_total_ordenes DESC;
+GO
