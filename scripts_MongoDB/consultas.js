@@ -167,3 +167,89 @@ db.ordenes_inspeccion_tecnica.aggregate([
   },
   { $sort: { total_fallas: -1, km_promedio: -1 } }
 ]);
+
+use FleetPulse_NoSQL
+
+// CONSULTA 5 ($match, $sort)
+// Propósito de negocio: Buscar las órdenes de inspección técnica
+// de un vehículo específico mediante su placa y ordenarlas
+// desde la fecha de inspección más reciente hasta la más antigua.
+
+db.ordenes_inspeccion_tecnica.aggregate([
+    {
+        $match: {
+            "vehiculo.placa": "ABC-123"
+        }
+    },
+    {
+        $sort: {
+            fecha_inspeccion: -1
+        }
+    }
+])
+
+
+// CONSULTA 2 ($sort, $project, $filter, $map, $dateToString)
+// Propósito de negocio: Generar un reporte de inspecciones técnicas
+// mostrando los datos del vehículo, inspector y fecha de inspección,
+// identificando los sistemas que requieren cambio o se encuentran
+// en estado crítico para facilitar su atención.
+
+db.ordenes_inspeccion_tecnica.aggregate([
+    {
+        $sort: {
+            fecha_inspeccion: -1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            numero_orden: 1,
+            placa: "$vehiculo.placa",
+
+            vehiculo: {
+                $concat: [
+                    "$vehiculo.marca",
+                    " ",
+                    "$vehiculo.modelo"
+                ]
+            },
+
+            inspector: "$inspector.nombre_completo",
+
+            fecha: {
+                $dateToString: {
+                    format: "%d/%m/%Y %H:%M",
+                    date: "$fecha_inspeccion",
+                    timezone: "America/Lima"
+                }
+            },
+
+            nivel_combustible: 1,
+
+            sistemas_a_atender: {
+                $map: {
+                    input: {
+                        $filter: {
+                            input: "$checklist_sistemas",
+                            as: "s",
+                            cond: {
+                                $in: [
+                                    "$$s.estado",
+                                    ["Requiere Cambio", "Crítico"]
+                                ]
+                            }
+                        }
+                    },
+                    as: "s",
+                    in: {
+                        sistema: "$$s.sistema",
+                        estado: "$$s.estado"
+                    }
+                }
+            },
+
+            estado_inspeccion: 1
+        }
+    }
+])
