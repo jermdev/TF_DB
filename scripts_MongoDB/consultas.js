@@ -1,5 +1,3 @@
-use FleetPulse_NoSQL;
-
 // CONSULTA 1 
 // Propósito de negocio: Identificar los subsistemas vehiculares con mayor
 // incidencia de fallas ("Requiere Cambio" o "Crítico") durante las
@@ -81,5 +79,66 @@ db.ordenes_inspeccion_tecnica.aggregate([
   },
   {
     $sort: { total_inspecciones: -1, total_sistemas_evaluados: -1 }
+  }
+]);
+
+
+// CONSULTA 3 (Filtros anidados)
+// Propósito de negocio: Filtrar órdenes de inspección de vehículos con
+// kilometraje mayor o igual a 40 000 km que presenten fallas urgentes
+// ("Requiere Cambio" o "Crítico") en los sistemas de Frenos o Suspensión.
+db.ordenes_inspeccion_tecnica.find(
+  {
+    "vehiculo.kilometraje_ingreso": { $gte: 40000 },
+    estado_inspeccion: { $in: ["Completada", "Aprobada por Cliente"] },
+    checklist_sistemas: {
+      $elemMatch: {
+        sistema: { $in: ["Frenos", "Suspensión"] },
+        estado: { $in: ["Requiere Cambio", "Crítico"] }
+      }
+    }
+  },
+  {
+    _id: 0,
+    numero_orden: 1,
+    "vehiculo.placa": 1,
+    "vehiculo.marca": 1,
+    "vehiculo.modelo": 1,
+    "vehiculo.kilometraje_ingreso": 1,
+    "inspector.nombre_completo": 1,
+    "checklist_sistemas.$": 1
+  }
+);
+// CONSULTA 4 ($lookup)
+// Propósito de negocio: Cruzar las fallas urgentes detectadas en las inspecciones
+// con la colección especificaciones_repuestos según la categoría del sistema afectado.
+db.ordenes_inspeccion_tecnica.aggregate([
+  {
+    $unwind: "$checklist_sistemas"
+  },
+  {
+    $match: {
+      "checklist_sistemas.estado": { $in: ["Requiere Cambio", "Crítico"] }
+    }
+  },
+  {
+    $lookup: {
+      from: "especificaciones_repuestos",
+      localField: "checklist_sistemas.sistema",
+      foreignField: "categoria",
+      as: "repuestos_sugeridos"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      numero_orden: 1,
+      placa: "$vehiculo.placa",
+      modelo: "$vehiculo.modelo",
+      sistema_afectado: "$checklist_sistemas.sistema",
+      estado_falla: "$checklist_sistemas.estado",
+      "repuestos_sugeridos.codigo_parte": 1,
+      "repuestos_sugeridos.nombre_pieza": 1
+    }
   }
 ]);

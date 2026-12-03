@@ -92,3 +92,48 @@ db.ordenes_inspeccion_tecnica.insertMany([
     estado_inspeccion: "Completada"
   }
 ]);
+
+db.especificaciones_repuestos.insertMany([
+  {
+    id_repuesto: 1,
+    codigo_parte: "REP-001",
+    nombre_pieza: "Filtro de aceite",
+    categoria: "Motor",
+    compatibilidad_modelos: [
+      { marca: "Toyota", modelo: "Corolla", anio_inicio: 2018, anio_fin: 2025 }
+    ],
+    atributos_tecnicos: {
+      tipo_rosca: "M20x1.5",
+      altura_mm: 85,
+      valvula_antidrenaje: true
+    }
+  },
+  {
+    id_repuesto: 2,
+    codigo_parte: "REP-002",
+    nombre_pieza: "Pastillas de freno delanteras",
+    categoria: "Frenos",
+    compatibilidad_modelos: [
+      { marca: "Toyota", modelo: "Corolla", anio_inicio: 2019, anio_fin: 2025 }
+    ],
+    atributos_tecnicos: {
+      material: "Cerámica",
+      espesor_nuevo_mm: 12.5,
+      incluye_sensor_desgaste: true
+    }
+  },
+  {
+    id_repuesto: 3,
+    codigo_parte: "REP-004",
+    nombre_pieza: "Amortiguador delantero hidráulico",
+    categoria: "Suspensión",
+    compatibilidad_modelos: [
+      { marca: "Hyundai", modelo: "Tucson", anio_inicio: 2018, anio_fin: 2024 }
+    ],
+    atributos_tecnicos: {
+      tipo: "Gas-Hidráulico",
+      posicion: "Delantero Derecho",
+      recorrido_mm: 165
+    }
+  }
+]);
