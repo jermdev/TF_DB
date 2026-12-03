@@ -1,6 +1,3 @@
-create database FleetPulse
-go
-
 use FleetPulse
 go
 
@@ -553,102 +550,102 @@ SELECT * FROM TB_Vehiculo
 GO
 
 --CARGAR DATOS
+--CARGAR DATOS
 
 BULK INSERT TB_Cliente
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Cliente.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Cliente.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Marca_Vehiculo
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Marca_Vehiculo.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Marca_Vehiculo.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Rol_Puesto
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Rol_Puesto.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Rol_Puesto.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Proveedor
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Proveedor.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Proveedor.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Repuesto
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Repuesto.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Repuesto.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Servicio
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Servicio.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Servicio.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Modelo_Vehiculo
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Modelo_Vehiculo.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Modelo_Vehiculo.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Vehiculo
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Vehiculo.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Vehiculo.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Empleado
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Empleado.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Empleado.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Orden_Compra
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Orden_Compra.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Orden_Compra.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Orden_Trabajo
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Orden_Trabajo.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Orden_Trabajo.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Detalle_Compra
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Detalle_Compra.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Detalle_Compra.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Detalle_Orden_Servicio
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Detalle_Orden_Servicio.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Detalle_Orden_Servicio.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Detalle_Orden_Repuesto
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Detalle_Orden_Repuesto.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Detalle_Orden_Repuesto.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Pago
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Pago.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Pago.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Comprobante_Pago
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Comprobante_Pago.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Comprobante_Pago.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Garantia
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Garantia.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Garantia.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Recordatorio
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Recordatorio.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Recordatorio.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
 GO
 
 BULK INSERT TB_Cita_Mantenimiento
-FROM 'C:\Users\Lenovo\Downloads\SQL DATA\TB_Cita_Mantenimiento.txt'
+FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Cita_Mantenimiento.txt'
 WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
-
 
 --BORRAR
 DELETE FROM TB_Cita_Mantenimiento

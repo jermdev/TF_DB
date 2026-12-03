@@ -2,15 +2,15 @@ USE FleetPulse;
 GO
 
 -- Funcion: calcula lo que falta pagar en una orden de trabajo.
-CREATE OR ALTER FUNCTION dbo.fn_SaldoOrdenTrabajo (@id_orden INT)
+CREATE OR ALTER FUNCTION  fn_SaldoOrdenTrabajo (@id_orden INT)
 RETURNS DECIMAL(10, 2)
 AS
 BEGIN
     DECLARE @saldo DECIMAL(10, 2);
 
     SELECT @saldo = ot.monto_total - COALESCE(SUM(p.monto_pagado), 0)
-    FROM dbo.TB_Orden_Trabajo AS ot
-    LEFT JOIN dbo.TB_Pago AS p
+    FROM  TB_Orden_Trabajo AS ot
+    LEFT JOIN  TB_Pago AS p
         ON p.id_orden = ot.id_orden
     WHERE ot.id_orden = @id_orden
     GROUP BY ot.monto_total;
@@ -20,7 +20,7 @@ END;
 GO
 
 -- 1. Consulta una orden y clasifica su estado de pago.
-CREATE OR ALTER PROCEDURE dbo.usp_ConsultarSaldoOrden
+CREATE OR ALTER PROCEDURE  usp_ConsultarSaldoOrden
     @id_orden INT
 AS
 BEGIN
@@ -34,14 +34,14 @@ BEGIN
         ELSE IF NOT EXISTS
         (
             SELECT 1
-            FROM dbo.TB_Orden_Trabajo
+            FROM  TB_Orden_Trabajo
             WHERE id_orden = @id_orden
               AND monto_total IS NOT NULL
         )
             THROW 50002, 'La orden no existe o aun no tiene un monto total.', 1;
         ELSE
         BEGIN
-            SET @saldo = dbo.fn_SaldoOrdenTrabajo(@id_orden);
+            SET @saldo =  fn_SaldoOrdenTrabajo(@id_orden);
 
             SELECT
                 ot.id_orden,
@@ -54,8 +54,8 @@ BEGIN
                     WHEN @saldo < 0 THEN 'Sobrepagada'
                     ELSE 'Pagada'
                 END AS estado_pago
-            FROM dbo.TB_Orden_Trabajo AS ot
-            LEFT JOIN dbo.TB_Pago AS p
+            FROM  TB_Orden_Trabajo AS ot
+            LEFT JOIN  TB_Pago AS p
                 ON p.id_orden = ot.id_orden
             WHERE ot.id_orden = @id_orden
             GROUP BY ot.id_orden, ot.numero_orden, ot.monto_total;
@@ -68,7 +68,7 @@ END;
 GO
 
 -- 2. Registra un pago para una orden existente.
-CREATE OR ALTER PROCEDURE dbo.usp_RegistrarPago
+CREATE OR ALTER PROCEDURE  usp_RegistrarPago 
     @id_pago INT,
     @id_orden INT,
     @monto_pagado DECIMAL(10, 2),
@@ -89,7 +89,7 @@ BEGIN
         ELSE IF NOT EXISTS
         (
             SELECT 1
-            FROM dbo.TB_Orden_Trabajo
+            FROM  TB_Orden_Trabajo
             WHERE id_orden = @id_orden
               AND monto_total IS NOT NULL
         )
@@ -97,13 +97,13 @@ BEGIN
         ELSE IF EXISTS
         (
             SELECT 1
-            FROM dbo.TB_Pago
+            FROM  TB_Pago
             WHERE id_pago = @id_pago
         )
             THROW 50008, 'Ya existe un pago con ese id.', 1;
         ELSE
         BEGIN
-            INSERT INTO dbo.TB_Pago
+            INSERT INTO  TB_Pago
                 (id_pago, id_orden, fecha_pago, monto_pagado, metodo_pago)
             VALUES
                 (@id_pago, @id_orden, SYSDATETIME(), @monto_pagado, @metodo_pago);
@@ -118,7 +118,7 @@ END;
 GO
 
 -- 3. Programa una cita de mantenimiento para un vehiculo de un cliente.
-CREATE OR ALTER PROCEDURE dbo.usp_RegistrarCitaMantenimiento
+CREATE OR ALTER PROCEDURE  usp_RegistrarCitaMantenimiento
     @id_cita INT,
     @id_cliente INT,
     @id_vehiculo INT,
@@ -143,14 +143,14 @@ BEGIN
         ELSE IF NOT EXISTS
         (
             SELECT 1
-            FROM dbo.TB_Cliente
+            FROM  TB_Cliente
             WHERE id_cliente = @id_cliente
         )
             THROW 50014, 'El cliente indicado no existe.', 1;
         ELSE IF NOT EXISTS
         (
             SELECT 1
-            FROM dbo.TB_Vehiculo
+            FROM  TB_Vehiculo
             WHERE id_vehiculo = @id_vehiculo
               AND id_cliente = @id_cliente
         )
@@ -158,13 +158,13 @@ BEGIN
         ELSE IF EXISTS
         (
             SELECT 1
-            FROM dbo.TB_Cita_Mantenimiento
+            FROM  TB_Cita_Mantenimiento
             WHERE id_cita = @id_cita
         )
             THROW 50016, 'Ya existe una cita con ese id.', 1;
         ELSE
         BEGIN
-            INSERT INTO dbo.TB_Cita_Mantenimiento
+            INSERT INTO  TB_Cita_Mantenimiento
                 (id_cita, id_cliente, id_vehiculo, fecha_hora_programada, motivo_cita, estado_cita)
             VALUES
                 (@id_cita, @id_cliente, @id_vehiculo, @fecha_hora_programada, @motivo_cita, 'Pendiente');
@@ -187,12 +187,12 @@ SELECT
     mo.nombre_modelo,
     v.anio_fabricacion,
     v.kilometraje_actual
-FROM dbo.TB_Vehiculo AS v
-INNER JOIN dbo.TB_Cliente AS c
+FROM  TB_Vehiculo AS v
+INNER JOIN  TB_Cliente AS c
     ON c.id_cliente = v.id_cliente
-INNER JOIN dbo.TB_Modelo_Vehiculo AS mo
+INNER JOIN  TB_Modelo_Vehiculo AS mo
     ON mo.id_modelo = v.id_modelo
-INNER JOIN dbo.TB_Marca_Vehiculo AS ma
+INNER JOIN  TB_Marca_Vehiculo AS ma
     ON ma.id_marca = mo.id_marca
 ORDER BY c.apellido, c.nombres, v.placa;
 GO
@@ -208,17 +208,17 @@ SELECT
     ot.monto_total,
     COALESCE(p.total_pagado, 0) AS total_pagado,
     ot.monto_total - COALESCE(p.total_pagado, 0) AS saldo
-FROM dbo.TB_Orden_Trabajo AS ot
-INNER JOIN dbo.TB_Vehiculo AS v
+FROM  TB_Orden_Trabajo AS ot
+INNER JOIN  TB_Vehiculo AS v
     ON v.id_vehiculo = ot.id_vehiculo
-INNER JOIN dbo.TB_Cliente AS c
+INNER JOIN  TB_Cliente AS c
     ON c.id_cliente = v.id_cliente
-INNER JOIN dbo.TB_Empleado AS e
+INNER JOIN  TB_Empleado AS e
     ON e.id_empleado = ot.id_empleado
 LEFT JOIN
 (
     SELECT id_orden, SUM(monto_pagado) AS total_pagado
-    FROM dbo.TB_Pago
+    FROM  TB_Pago
     GROUP BY id_orden
 ) AS p
     ON p.id_orden = ot.id_orden
