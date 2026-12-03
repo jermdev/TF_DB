@@ -648,7 +648,7 @@ WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 --BORRAR
-DELETE FROM TB_Cita_Mantenimiento
+/*DELETE FROM TB_Cita_Mantenimiento
 DELETE FROM TB_Recordatorio
 DELETE FROM TB_Garantia
 DELETE FROM TB_Comprobante_Pago
@@ -667,4 +667,4 @@ DELETE FROM TB_Proveedor
 DELETE FROM TB_Rol_Puesto
 DELETE FROM TB_Marca_Vehiculo
 DELETE FROM TB_Cliente
-GO
+GO*/
