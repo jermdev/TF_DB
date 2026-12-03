@@ -401,7 +401,6 @@ ADD CONSTRAINT UQ_TB_Modelo_Marca_Nombre
 UNIQUE (id_marca, nombre_modelo);
 GO
 
-
 --RESTRICCIONES CHECK DE INTEGRIDAD DE NEGOCIO
 
 ALTER TABLE TB_Repuesto
@@ -550,7 +549,6 @@ SELECT * FROM TB_Vehiculo
 GO
 
 --CARGAR DATOS
---CARGAR DATOS
 
 BULK INSERT TB_Cliente
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Cliente.txt'
@@ -559,87 +557,87 @@ GO
 
 BULK INSERT TB_Marca_Vehiculo
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Marca_Vehiculo.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Rol_Puesto
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Rol_Puesto.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Proveedor
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Proveedor.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Repuesto
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Repuesto.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Servicio
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Servicio.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Modelo_Vehiculo
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Modelo_Vehiculo.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Vehiculo
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Vehiculo.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Empleado
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Empleado.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Orden_Compra
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Orden_Compra.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Orden_Trabajo
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Orden_Trabajo.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Detalle_Compra
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Detalle_Compra.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Detalle_Orden_Servicio
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Detalle_Orden_Servicio.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Detalle_Orden_Repuesto
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Detalle_Orden_Repuesto.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Pago
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Pago.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Comprobante_Pago
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Comprobante_Pago.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Garantia
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Garantia.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Recordatorio
 FROM 'C:\Users\Walter\tf_db\datos_planos\TB_Recordatorio.txt'
-WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='0x0a')
+WITH (FIRSTROW=1, FIELDTERMINATOR='\t', ROWTERMINATOR='\n')
 GO
 
 BULK INSERT TB_Cita_Mantenimiento
