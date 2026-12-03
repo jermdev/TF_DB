@@ -141,3 +141,29 @@ db.ordenes_inspeccion_tecnica.aggregate([
     }
   }
 ]);
+
+
+
+db.ordenes_inspeccion_tecnica.aggregate([
+  {
+    $group: {
+      _id: "$vehiculo.marca",
+      total_inspecciones: { $sum: 1 },
+      km_promedio_ingreso: { $avg: "$vehiculo.kilometraje_ingreso" }
+    }
+  },
+  { $sort: { km_promedio_ingreso: -1 } }
+]);
+
+db.ordenes_inspeccion_tecnica.aggregate([
+  { $unwind: "$checklist_sistemas" },
+  { $match: { "checklist_sistemas.estado": { $in: ["Requiere Cambio", "Crítico"] } } },
+  {
+    $group: {
+      _id: "$checklist_sistemas.sistema",
+      total_fallas: { $sum: 1 },
+      km_promedio: { $avg: "$vehiculo.kilometraje_ingreso" }
+    }
+  },
+  { $sort: { total_fallas: -1, km_promedio: -1 } }
+]);
