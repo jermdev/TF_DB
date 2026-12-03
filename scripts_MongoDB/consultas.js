@@ -212,59 +212,86 @@ db.especificaciones_repuestos.aggregate([
 ]);
 
 
-// ============================================================================
-// INTEGRANTE 4: Trujillo Gonzales, Piero Alexander
-// ============================================================================
+// CONSULTA 5 ($match, $sort)
+// Propósito de negocio: Buscar las órdenes de inspección técnica
+// de un vehículo específico mediante su placa y ordenarlas
+// desde la fecha de inspección más reciente hasta la más antigua.
 
-// CONSULTA 7 (Historial técnico por placa con proyección)
-// Propósito de negocio: Consultar el historial completo de inspecciones técnicas
-// de un vehículo específico mediante su placa (ej. "ABC-123"), proyectando su
-// diagnóstico por subsistema, nivel de combustible y recomendaciones técnicas
-// ordenadas cronológicamente de la más reciente a la más antigua.
-db.ordenes_inspeccion_tecnica.find(
-  {
-    "vehiculo.placa": "ABC-123"
-  },
-  {
-    _id: 0,
-    numero_orden: 1,
-    fecha_inspeccion: 1,
-    estado_inspeccion: 1,
-    nivel_combustible: 1,
-    "vehiculo.marca": 1,
-    "vehiculo.modelo": 1,
-    "vehiculo.kilometraje_ingreso": 1,
-    "inspector.nombre_completo": 1,
-    "checklist_sistemas.sistema": 1,
-    "checklist_sistemas.estado": 1,
-    "checklist_sistemas.observacion": 1,
-    recomendaciones_tecnicas: 1
-  }
-).sort({ fecha_inspeccion: -1 });
-
-
-// CONSULTA 8 (Búsqueda de especificaciones técnicas compatibles por vehículo/año)
-// Propósito de negocio: Verificar qué repuestos cuentan con compatibilidad
-// técnica validada para un modelo y año de fabricación determinados (ej. Toyota
-// Corolla 2021), mostrando sus atributos técnicos específicos (rosca, material,
-// espesor) para evitar errores de despacho en almacén.
-db.especificaciones_repuestos.find(
-  {
-    compatibilidad_modelos: {
-      $elemMatch: {
-        marca: "Toyota",
-        modelo: "Corolla",
-        anio_inicio: { $lte: 2021 },
-        anio_fin: { $gte: 2021 }
-      }
+db.ordenes_inspeccion_tecnica.aggregate([
+    {
+        $match: {
+            "vehiculo.placa": "ABC-123"
+        }
+    },
+    {
+        $sort: {
+            fecha_inspeccion: -1
+        }
     }
-  },
-  {
-    _id: 0,
-    codigo_parte: 1,
-    nombre_pieza: 1,
-    categoria: 1,
-    atributos_tecnicos: 1,
-    compatibilidad_modelos: 1
-  }
-).sort({ categoria: 1, codigo_parte: 1 });
+])
+
+
+// CONSULTA 2 ($sort, $project, $filter, $map, $dateToString)
+// Propósito de negocio: Generar un reporte de inspecciones técnicas
+// mostrando los datos del vehículo, inspector y fecha de inspección,
+// identificando los sistemas que requieren cambio o se encuentran
+// en estado crítico para facilitar su atención.
+
+db.ordenes_inspeccion_tecnica.aggregate([
+    {
+        $sort: {
+            fecha_inspeccion: -1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            numero_orden: 1,
+            placa: "$vehiculo.placa",
+
+            vehiculo: {
+                $concat: [
+                    "$vehiculo.marca",
+                    " ",
+                    "$vehiculo.modelo"
+                ]
+            },
+
+            inspector: "$inspector.nombre_completo",
+
+            fecha: {
+                $dateToString: {
+                    format: "%d/%m/%Y %H:%M",
+                    date: "$fecha_inspeccion",
+                    timezone: "America/Lima"
+                }
+            },
+
+            nivel_combustible: 1,
+
+            sistemas_a_atender: {
+                $map: {
+                    input: {
+                        $filter: {
+                            input: "$checklist_sistemas",
+                            as: "s",
+                            cond: {
+                                $in: [
+                                    "$$s.estado",
+                                    ["Requiere Cambio", "Crítico"]
+                                ]
+                            }
+                        }
+                    },
+                    as: "s",
+                    in: {
+                        sistema: "$$s.sistema",
+                        estado: "$$s.estado"
+                    }
+                }
+            },
+
+            estado_inspeccion: 1
+        }
+    }
+])
