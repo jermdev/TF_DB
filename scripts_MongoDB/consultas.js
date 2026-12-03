@@ -82,7 +82,6 @@ db.ordenes_inspeccion_tecnica.aggregate([
   }
 ]);
 
-
 // CONSULTA 3 (Filtros anidados)
 // Propósito de negocio: Filtrar órdenes de inspección de vehículos con
 // kilometraje mayor o igual a 40 000 km que presenten fallas urgentes
